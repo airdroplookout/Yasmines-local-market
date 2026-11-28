@@ -208,8 +208,14 @@ a.vendor-badge:hover{transform:scale(1.1)}
 .makers-cta h2{font-size:clamp(1.4rem,3vw,1.7rem);margin:6px 0 8px}
 .makers-cta p{margin:0;color:var(--muted);font-size:1rem;max-width:56ch}
 .makers-cta-note{margin-top:10px !important;font-weight:700;color:var(--sage) !important;font-size:.95rem}
+/* "Contact us about a spot" lives under the intro text, left-aligned with it,
+   as a smaller button (Nov 28, 2026): it used to sit at the top of the narrow
+   280px actions column, a full-width 53px button floating above the heading
+   while the newsletter form sat below it — the banner's heaviest element in
+   its skinniest column, which read as shifted. The actions column now holds
+   only the newsletter form, vertically centred against the text. */
+.makers-cta-text .makers-contact-btn{margin-top:14px;padding:10px 18px;font-size:.9rem;min-height:42px}
 .makers-cta-actions{display:flex;flex-direction:column;gap:12px;flex:none;width:280px}
-.makers-cta-actions .btn{width:100%}
 .makers-cta p.makers-pay{display:flex;align-items:center;justify-content:center;gap:12px;flex:0 0 100%;max-width:none;margin:6px 0 0;color:var(--muted);font-size:1rem;font-weight:700;text-align:center}
 .makers-pay img{flex:none}
 @media (max-width:700px){
