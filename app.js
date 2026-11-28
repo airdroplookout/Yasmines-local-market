@@ -21,7 +21,7 @@
    broken image. To add a real logo: save the vendor's file as
    logos/<slug>.png and set logo: "logos/<slug>.png" here. */
 var VENDORS = {
-  "mary-stones": { name: "Mary Stones", shop: "Mary's Pottery", initials: "MS", label: "Mary Stones", page: "/mary-stones" },
+  "mary-stones": { name: "Mary Stones", shop: "Mary's Pottery", initials: "MS", label: "Mary Stones", page: "/mary-stones", sample: true }, /* Sample vendor (Nov 28, 2026) — demo listings only, not a real seller; see isSampleVendor() */
   "pottery-guru": { name: "Jared McDonald", shop: "Pottery Guru", initials: "PG", label: "Pottery Guru", page: "/pottery-guru" },
   rosa:    { name: "Rosa M.", shop: "Rosa’s Pottery Corner", initials: "RM", page: null },
   fatima:  { name: "Fatima K.", shop: "Fatima’s Knits", initials: "FK", page: null },
@@ -48,6 +48,18 @@ function vendorBadge(p) {
     return '<a class="vendor-badge" href="' + esc(v.page) + '" title="See all from ' + esc(v.label || v.name) + '" aria-label="See all from ' + esc(v.label || v.name) + '">' + inner + '</a>';
   }
   return '<span class="vendor-badge" title="' + esc(v.shop) + '">' + inner + '</span>';
+}
+
+/* Sample vendor: Mary Stones is a demo maker (Nov 28, 2026) — her
+   listings are examples to show new makers how a shop page works, not
+   a real seller. Keyed on the VENDORS registry flag, so it covers both
+   built-in products and live database listings (mapListing resolves
+   the same vendor slug from the maker's name). */
+function isSampleVendor(p) {
+  return !!(p && p.vendor && VENDORS[p.vendor] && VENDORS[p.vendor].sample);
+}
+function sampleChipHtml(p) {
+  return isSampleVendor(p) ? '<span class="sample-chip">Sample</span>' : "";
 }
 
 var PRODUCTS = {
@@ -249,7 +261,7 @@ function applySoldCounts() {
     var title = esc(p.name);
     var vendorPage = p.vendor && VENDORS[p.vendor] && VENDORS[p.vendor].page;
     card.innerHTML =
-      badge + photo +
+      badge + sampleChipHtml(p) + photo +
       '<div class="card-body">' +
         '<h3>' + title + '</h3>' +
         '<p class="maker">by ' + esc(p.maker) + ' — ' + esc(p.shop) + '</p>' +
@@ -407,11 +419,22 @@ function applySoldCounts() {
     return null;
   }
   function setTextEl(id, val) { var el = document.getElementById(id); if (el && val) el.textContent = val; }
+  /* Sample-vendor note in the featured section (Nov 28, 2026): the
+     shipped fallback IS Mary (a sample vendor), so the note shows
+     unless a saved featured maker proves to be someone else — checked
+     by maker name or by a button link to her page. */
+  function syncFeaturedSample(f) {
+    var note = document.getElementById("fm-sample");
+    if (!note) return;
+    var isMary = !f || ((f.maker_name || "").toLowerCase().indexOf("mary") !== -1) ||
+      ((f.button_url || "").indexOf("mary-stones") !== -1);
+    note.hidden = !isMary;
+  }
   fetch("/api/featured")
     .then(function (res) { return res.json(); })
     .then(function (data) {
       var f = data && data.featured;
-      if (!f || typeof f !== "object") return;
+      if (!f || typeof f !== "object") { syncFeaturedSample(null); return; }
       setTextEl("fm-heading", f.heading);
       setTextEl("fm-maker-line", f.maker_line);
       setTextEl("fm-desc", f.description);
@@ -458,8 +481,9 @@ function applySoldCounts() {
         else badgeImg.remove();
       }
       if (badgeMono && f.badge_initials) badgeMono.textContent = f.badge_initials;
+      syncFeaturedSample(f);
     })
-    .catch(function () { /* keep the hardcoded fallback — never break the shop */ });
+    .catch(function () { syncFeaturedSample(null); /* keep the hardcoded fallback — never break the shop */ });
 })();
 
 /* Safe element setters — a missing element must never kill Reserve.
@@ -792,7 +816,7 @@ function renderMoreFrom(reservedId, p) {
     var photo = q.img
       ? '<img src="' + esc(q.img) + '" alt="' + esc(q.alt || q.name) + '" loading="lazy" />'
       : '<div class="card-photo-ph" aria-hidden="true"><span>' + esc(initialsFor(q.maker)) + '</span></div>';
-    card.innerHTML = photo +
+    card.innerHTML = sampleChipHtml(q) + photo +
       '<div class="card-body">' +
         '<h3>' + esc(q.name) + '</h3>' +
         '<p class="maker">by ' + esc(q.maker) + '</p>' +

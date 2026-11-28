@@ -73,6 +73,15 @@ a{color:var(--accent)}
 .spotlight img{width:100%;height:100%;object-fit:cover;object-position:center 35%;min-height:150px}
 .spotlight-body{padding:12px 14px}
 .tag{font-size:.78rem;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
+/* Sample vendor — Mary Stones is a demo maker (Nov 28, 2026): her page
+   and listings are examples to show new makers how the site works, not
+   a real seller. Soft amber, using the site's existing gold, so the note
+   reads clearly without shouting. */
+.sample-banner{display:block;background:var(--gold-soft);border:1px solid var(--gold);border-radius:12px;color:var(--ink);font-size:.95rem;font-weight:700;line-height:1.45;padding:12px 16px;margin:12px 0 0}
+.sample-banner b{color:var(--gold)}
+.sample-note{background:var(--gold-soft);border:1px solid var(--gold);border-radius:12px;color:var(--ink);font-size:.92rem;font-weight:700;line-height:1.45;padding:10px 14px;margin:8px 0}
+.sample-note b{color:var(--gold)}
+.sample-chip{position:absolute;top:8px;left:8px;z-index:2;background:var(--gold);color:#1D130C;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.28)}
 .spotlight h2{font-size:1.2rem;margin:4px 0 4px}
 .spotlight .btn{padding:8px 14px;font-size:.85rem}
 .maker{color:var(--muted);font-weight:700}
