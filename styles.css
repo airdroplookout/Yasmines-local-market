@@ -27,7 +27,7 @@ a{color:var(--accent)}
 /* Top bar */
 .topbar{border-bottom:1px solid var(--line);background:var(--surface)}
 .topbar-inner{max-width:1080px;margin:0 auto;padding:14px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:12px}
-.brand{font-family:"Kalam","Nunito Sans",system-ui,sans-serif;font-size:1.6rem;font-weight:700;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--sage);padding-bottom:1px}
+.brand{font-family:"Kalam","Nunito Sans",system-ui,sans-serif;font-size:1.6rem;font-weight:700;text-decoration:none;color:var(--ink);border-bottom:2px solid var(--sage);padding-bottom:1px;display:inline-flex;align-items:center;min-height:44px}
 .brand svg{width:1.45em;height:1.45em;vertical-align:-0.28em;margin-right:.2em;color:var(--sage)}
 .brand span{color:var(--accent)}
 .topbar-inner .brand{justify-self:start;white-space:nowrap}
@@ -54,7 +54,13 @@ a{color:var(--accent)}
 .maker-band .btn{flex:none}
 @media (max-width:700px){
   .maker-band{flex-direction:column;align-items:stretch;gap:14px}
+  /* In column mode the 280px flex-basis above becomes a HEIGHT floor and
+     leaves ~200px of empty green between the text and the button. */
+  .maker-band>div{flex:1 1 auto}
   .maker-band .btn{width:100%}
+  /* Interac line: logo above the text on phones instead of squeezed
+     beside it (was 3 wrapped lines in a 74px-tall row). */
+  .makers-cta p.makers-pay{flex-direction:column;gap:8px}
 }
 .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:22px 0 6px}
 .how-step{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
@@ -81,7 +87,7 @@ a{color:var(--accent)}
 .sample-banner b{color:var(--gold)}
 .sample-note{background:var(--gold-soft);border:1px solid var(--gold);border-radius:12px;color:var(--ink);font-size:.92rem;font-weight:700;line-height:1.45;padding:10px 14px;margin:8px 0}
 .sample-note b{color:var(--gold)}
-.sample-chip{position:absolute;top:8px;left:8px;z-index:2;background:var(--gold);color:#1D130C;font-size:.72rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.28)}
+.sample-chip{position:absolute;top:8px;left:8px;z-index:2;background:var(--gold);color:#1D130C;font-size:.78rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:5px 9px;border-radius:999px;box-shadow:0 2px 8px rgba(0,0,0,.28)}
 .spotlight h2{font-size:1.2rem;margin:4px 0 4px}
 .spotlight .btn{padding:8px 14px;font-size:.85rem}
 .maker{color:var(--muted);font-weight:700}
@@ -105,7 +111,7 @@ a{color:var(--accent)}
 /* Category pills — filter the shop grid by craft type (front page).
    All is filled terracotta when selected; the rest are sage-outline pills. */
 .cat-pills{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:20px 0 4px}
-.cat-pill{border:1.5px solid var(--sage);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 20px;font-weight:800;font-size:.98rem;cursor:pointer}
+.cat-pill{border:1.5px solid var(--sage);background:var(--surface);color:var(--ink);border-radius:999px;padding:10px 20px;font-weight:800;font-size:.98rem;cursor:pointer;flex-shrink:0}
 .cat-pill:hover{border-color:var(--accent);color:var(--accent)}
 .cat-pill.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
 /* Festive decoration for the Christmas Gifts pill only: a Santa hat
@@ -136,11 +142,15 @@ a{color:var(--accent)}
 .card-photo-ph span{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:2rem;color:var(--sage);line-height:1}
 
 /* Tiny vendor-logo badge on each listing card (top-right corner).
-   32px circle; a real logo image fills it, otherwise the monogram
-   (vendor initials) shows — never a broken image. */
-.vendor-badge{position:absolute;top:8px;right:8px;width:28px;height:28px;border-radius:50%;background:var(--surface);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:2;text-decoration:none;flex:none}
+   The link's hit area is 44px so it is thumb-tappable; the visible
+   circle stays small (32px, drawn by ::before) so the card corner
+   keeps its quiet look. A real logo image fills the whole 44px
+   circle, otherwise the monogram (vendor initials) shows — never a
+   broken image. */
+.vendor-badge{position:absolute;top:8px;right:8px;width:44px;height:44px;border-radius:50%;background:transparent;border:0;box-shadow:none;display:flex;align-items:center;justify-content:center;overflow:hidden;z-index:2;text-decoration:none;flex:none}
+.vendor-badge::before{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--surface);border:2px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.28)}
 .vendor-badge img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;aspect-ratio:auto}
-.vendor-mono{font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:.72rem;color:var(--accent);line-height:1}
+.vendor-mono{position:relative;font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:.85rem;color:var(--accent);line-height:1}
 /* "See all from …" — a maker chip, never plain text stuck in the body.
    On listing cards it is a full-width soft sage chip: the maker's
    monogram in a little circle, then the link text, so it reads as a
@@ -152,7 +162,7 @@ a{color:var(--accent)}
 .vendor-link{margin:8px 0 0}
 .vendor-link a.see-all-chip{display:flex;align-items:center;gap:8px;min-height:44px;padding:7px 12px 7px 7px;background:var(--sage-soft);border:1px solid var(--sage);border-radius:12px;color:var(--ink);font-size:.85rem;font-weight:800;line-height:1.25;text-decoration:none}
 .vendor-link a.see-all-chip:hover{border-color:var(--accent);background:var(--accent-soft)}
-.see-all-mono{width:28px;height:28px;border-radius:50%;background:var(--surface);color:var(--accent);border:1px solid var(--line);font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:.72rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex:none}
+.see-all-mono{width:28px;height:28px;border-radius:50%;background:var(--surface);color:var(--accent);border:1px solid var(--line);font-family:"Fraunces",Georgia,serif;font-weight:700;font-size:.85rem;line-height:1;display:inline-flex;align-items:center;justify-content:center;flex:none}
 #fm-button .see-all-mono{background:var(--accent-ink);border-color:transparent}
 a.vendor-badge:hover{transform:scale(1.1)}
 .spotlight{position:relative}
@@ -214,7 +224,7 @@ a.vendor-badge:hover{transform:scale(1.1)}
    while the newsletter form sat below it — the banner's heaviest element in
    its skinniest column, which read as shifted. The actions column now holds
    only the newsletter form, vertically centred against the text. */
-.makers-cta-text .makers-contact-btn{margin-top:14px;padding:10px 18px;font-size:.9rem;min-height:42px}
+.makers-cta-text .makers-contact-btn{margin-top:14px;padding:10px 18px;font-size:.9rem;min-height:44px}
 .makers-cta-actions{display:flex;flex-direction:column;gap:12px;flex:none;width:280px}
 .makers-cta p.makers-pay{display:flex;align-items:center;justify-content:center;gap:12px;flex:0 0 100%;max-width:none;margin:6px 0 0;color:var(--muted);font-size:1rem;font-weight:700;text-align:center}
 .makers-pay img{flex:none}
@@ -230,7 +240,7 @@ a.vendor-badge:hover{transform:scale(1.1)}
 .newsletter-row{display:flex;flex-direction:column;gap:8px}
 .newsletter-row #nl-email{width:100%;padding:12px 14px;border:2px solid var(--sage);border-radius:12px;background:var(--surface);color:var(--ink)}
 .newsletter-row #nl-email:focus{outline:none;border-color:var(--sage);box-shadow:0 0 0 3px var(--sage-soft)}
-.newsletter-row .btn{width:auto;align-self:flex-end;padding:9px 18px;font-size:.9rem;min-height:42px}
+.newsletter-row .btn{width:auto;align-self:flex-end;padding:9px 18px;font-size:.9rem;min-height:44px}
 .newsletter-msg{font-size:.9rem;margin:8px 0 0;min-height:1.2em}
 .newsletter-msg.ok{color:var(--sage);font-weight:700}
 .newsletter-msg.err{color:#F2A5A5;font-weight:700}
@@ -262,6 +272,12 @@ label{display:block;font-weight:800;margin-bottom:7px}
 label .opt{font-weight:600;color:var(--muted);font-size:.88rem}
 label .req{color:var(--accent)}
 input[type="text"],input[type="email"],input[type="tel"],textarea,select{width:100%;border:1.5px solid var(--line);border-radius:12px;padding:13px 14px;background:var(--bg);color:var(--ink);min-height:48px}
+/* File input (submit-a-product photo): native file inputs are NOT in the
+   rule above and keep an intrinsic ~312px width, which overflowed the
+   form on 360px phones and pushed the whole page's layout viewport to
+   374px. Constrain it like the other fields, min-height 44px so it is
+   thumb-tappable. */
+input[type="file"]{width:100%;min-width:0;min-height:44px;border:1.5px solid var(--line);border-radius:12px;padding:8px 10px;background:var(--bg);color:var(--ink)}
 textarea{min-height:120px;resize:vertical}
 .hint{font-size:.88rem;color:var(--muted);margin-top:6px}
 .delivery-note{display:none;background:var(--gold-soft);border:1px dashed color-mix(in srgb, var(--gold) 55%, var(--line));border-radius:10px;padding:11px 13px;margin:8px 0 0;font-size:.92rem}
