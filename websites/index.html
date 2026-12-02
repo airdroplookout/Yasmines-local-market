@@ -23,7 +23,7 @@ html{scroll-behavior:smooth}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:"Public Sans",system-ui,sans-serif;line-height:1.55}
 a{color:inherit}
 button,[role="button"]{min-height:44px}
-.wrap{max-width:1160px;margin:0 auto;padding:0 20px 56px}
+.wrap{max-width:1240px;margin:0 auto;padding:0 20px 56px}
 
 /* Header */
 .top{padding:36px 0 8px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
@@ -48,36 +48,37 @@ button,[role="button"]{min-height:44px}
 .search svg{width:18px;height:18px;color:var(--muted);flex:none}
 
 /* Grid */
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;width:100%;min-width:0}
-@media(max-width:760px){.grid{grid-template-columns:minmax(0,1fr)}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:24px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .18s ease, box-shadow .18s ease;min-width:0;width:100%;max-width:100%}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%;min-width:0}
+@media(max-width:1024px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:640px){.grid{grid-template-columns:minmax(0,1fr)}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .18s ease, box-shadow .18s ease;min-width:0;width:100%;max-width:100%}
 .card:hover{transform:translateY(-3px);box-shadow:0 18px 40px rgba(0,0,0,.10)}
 .card:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.visual{height:168px;position:relative;overflow:hidden;padding:20px;display:flex;flex-direction:column;justify-content:space-between}
+.visual{height:104px;position:relative;overflow:hidden;padding:13px 15px;display:flex;flex-direction:column;justify-content:space-between}
 .visual .mark{font-family:"Bricolage Grotesque",sans-serif;font-weight:800;letter-spacing:-.02em;line-height:.95}
-.visual .domain{font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;opacity:.85;display:flex;justify-content:space-between;align-items:center;gap:10px}
-.badge{background:rgba(255,255,255,.92);color:#111;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.visual .domain{font-size:11px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;opacity:.85;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.badge{background:rgba(255,255,255,.92);color:#111;padding:3px 8px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
 .badge.dark{background:#111;color:#fff}
-.body{padding:20px 20px 22px;display:flex;flex-direction:column;gap:10px;flex:1;min-width:0;width:100%}
-.body h2{margin:0;font-size:22px;line-height:1.15;letter-spacing:-.02em}
-.body p{margin:0;color:var(--muted);font-size:15px;flex:1}
-.meta{display:flex;gap:8px;flex-wrap:wrap}
-.tag{font-size:12.5px;font-weight:700;background:var(--surface2);border:1px solid var(--line);padding:6px 10px;border-radius:999px}
-.ga{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:12px 14px;width:100%;min-width:0;overflow:visible}
-.ga-head{font-size:12px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.body{padding:14px 15px 16px;display:flex;flex-direction:column;gap:7px;flex:1;min-width:0;width:100%}
+.body h2{margin:0;font-size:18px;line-height:1.15;letter-spacing:-.02em}
+.body p{margin:0;color:var(--muted);font-size:13.5px;flex:1}
+.meta{display:flex;gap:6px;flex-wrap:wrap}
+.tag{font-size:11.5px;font-weight:700;background:var(--surface2);border:1px solid var(--line);padding:4px 8px;border-radius:999px}
+.ga{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:9px 11px;width:100%;min-width:0;overflow:visible}
+.ga-head{font-size:11px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
 .ga-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;text-align:center;width:100%}
 .ga-grid>div{min-width:0;padding:2px 0}
-.ga-grid b{font-family:"Bricolage Grotesque",sans-serif;font-size:22px;display:block;line-height:1.1;overflow-wrap:anywhere}
-.ga-grid span{font-size:12px;color:var(--muted);font-weight:700;display:block;line-height:1.3}
-.ga-note{font-size:13px;color:var(--muted);margin-top:8px;line-height:1.45}
+.ga-grid b{font-family:"Bricolage Grotesque",sans-serif;font-size:17px;display:block;line-height:1.1;overflow-wrap:anywhere}
+.ga-grid span{font-size:11px;color:var(--muted);font-weight:700;display:block;line-height:1.3}
+.ga-note{font-size:12px;color:var(--muted);margin-top:5px;line-height:1.4}
 .ga-note:empty{display:none}
-.ga-views{font-size:12.5px;color:var(--muted);font-weight:600;margin-top:6px}
-.ga-none{font-weight:800;font-size:15px;padding:2px 0}
+.ga-views{font-size:12px;color:var(--muted);font-weight:600;margin-top:4px}
+.ga-none{font-weight:800;font-size:13.5px;padding:2px 0}
 .checked{display:flex;gap:10px;flex-wrap:wrap;align-items:baseline;margin:18px 0 4px;font-size:14px;color:var(--muted)}
 .checked b{color:var(--ink)}
-.visit{margin-top:6px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-weight:800;font-size:15px}
-.visit .arrow{width:38px;height:38px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
-.visit .arrow svg{width:18px;height:18px}
+.visit{margin-top:4px;display:flex;align-items:center;justify-content:space-between;gap:10px;font-weight:800;font-size:13.5px}
+.visit .arrow{width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}
+.visit .arrow svg{width:15px;height:15px}
 .card:hover .arrow{background:var(--accent);color:#fff}
 
 /* Individual visual identities */
@@ -120,13 +121,35 @@ button,[role="button"]{min-height:44px}
 .v-door{background:#1a1420;color:#e8dcc8}
 .v-door .mark{font-family:"Playfair Display",serif;font-size:32px;color:#fff}
 .v-door .mark span{color:#c9a86a}
-.v-solopreneur{background:#10243b;color:#d6f0ff}
-.v-solopreneur .mark{font-size:32px;color:#fff}
-.v-solopreneur .mark span{color:#25d6c2}
-.v-workspace{background:#087e77;color:#d9f5f1}
-.v-workspace .mark{font-size:32px;color:#fff}
-.v-workspace .mark span{color:#bff5ec}
-.visual .big-icon{position:absolute;right:18px;bottom:14px;width:58px;height:58px;opacity:.95}
+.v-acefinch{background:#000;color:#ffe9a8}
+.v-acefinch .mark{color:#fff}
+.v-acefinch .mark span{color:#d4af37}
+.v-aceworkspace{background:#0a0a0a;color:#ffe9a8}
+.v-aceworkspace .mark{color:#fff}
+.v-aceworkspace .mark span{color:#d4af37}
+.v-calculful{background:#14273d;color:#d6f0ff}
+.v-calculful .mark{color:#fff}
+.v-calculful .mark span{color:#5ec8ff}
+.v-calculful-fr{background:#1b2a52;color:#dbe4ff}
+.v-calculful-fr .mark{color:#fff}
+.v-calculful-fr .mark span{color:#ff8a7a}
+.v-calculful-es{background:#4a1f14;color:#ffe3d6}
+.v-calculful-es .mark{color:#fff}
+.v-calculful-es .mark span{color:#ffb020}
+.v-calculful-ar{background:#0f3d2e;color:#d9f5e3}
+.v-calculful-ar .mark{color:#fff}
+.v-calculful-ar .mark span{color:#7fe0b2}
+.v-calculful-zh{background:#4a1214;color:#ffe9c4}
+.v-calculful-zh .mark{color:#fff}
+.v-calculful-zh .mark span{color:#f5c542}
+.v-moneycalc{background:#10301f;color:#d9f5e3}
+.v-moneycalc .mark{color:#fff}
+.v-moneycalc .mark span{color:#f5c542}
+/* Smaller pictures: website name stays big, panel is shorter */
+.visual .mark{font-size:25px !important}
+.v-local .mark{font-size:26px !important}
+.v-hasibti .arabic{font-size:22px !important}
+.visual .big-icon{position:absolute;right:12px;bottom:9px;width:34px;height:34px;opacity:.95}
 .visual .big-icon svg{width:100%;height:100%}
 
 .empty{display:none;background:var(--surface);border:1px dashed var(--line);border-radius:20px;padding:28px;text-align:center;color:var(--muted)}
@@ -136,12 +159,12 @@ footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:v
 /* Mobile: visitor numbers must always be fully visible — 2×2 grid, no overflow, no cut-off */
 @media(max-width:640px){
   .wrap{padding:0 14px 48px}
-  .body{padding:18px 16px 20px}
-  .ga{padding:16px 14px;border-radius:16px}
+  .body{padding:14px 14px 16px}
+  .ga{padding:11px 11px;border-radius:14px}
   .ga-head{font-size:12.5px;margin-bottom:12px;letter-spacing:.06em}
   .ga-grid{grid-template-columns:1fr 1fr;gap:16px 10px}
   .ga-grid>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 8px 10px}
-  .ga-grid b{font-size:30px;line-height:1}
+  .ga-grid b{font-size:22px;line-height:1}
   .ga-grid span{font-size:13.5px;margin-top:5px;white-space:normal;overflow-wrap:break-word}
   .ga-views{font-size:13.5px;margin-top:10px}
   .ga-note{font-size:13.5px;margin-top:10px}
@@ -151,7 +174,7 @@ footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:v
   .stat b{font-size:24px}
   .stat span{font-size:12.5px;line-height:1.3;display:block;margin-top:2px}
   .search{flex:1 1 100%;min-width:0}
-  .visual{padding:16px;height:auto;min-height:150px}
+  .visual{padding:12px 14px;height:104px;min-height:104px}
   .visual .domain{flex-wrap:wrap}
   .hero h1{font-size:clamp(38px,11vw,56px)}
 }
@@ -175,9 +198,9 @@ footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:v
     <h1>All your websites,<br><em>in one place.</em></h1>
     <p>Hi Adil — this is your quiet page under Locally Crafted. It's not in the public navigation and there's no password or login: it's private only because only you know this link. Every site we've built together is below — tap any card to go to it.</p>
     <div class="stats">
-      <div class="stat"><b>14</b><span>Websites</span></div>
-      <div class="stat"><b>16,226</b><span>Tools across CalcTy, Hasibti, Adawati, Student Tools &amp; Solopreneur</span></div>
-      <div class="stat"><b>9</b><span>With their own .com / .ca domain</span></div>
+      <div class="stat"><b>20</b><span>Websites</span></div>
+      <div class="stat"><b>150,225</b><span>Tools across CalcTy, Hasibti, Adawati, Toolademic, MoneyCalc, AceFinch &amp; Calculful (5 languages)</span></div>
+      <div class="stat"><b>13</b><span>With their own .com / .ca domain</span></div>
     </div>
     <p class="checked"><span><b>Visitors:</b> Google Analytics — Active users</span><span>·</span><span><b>Checked Nov 26, 2026, 8:06 PM EST</b></span><span>·</span><span>“This week” is Nov 19–25, before today — all visits this year came today, Nov 26.</span></p>
   </header>
@@ -273,6 +296,86 @@ footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:v
       </div>
     </a>
 
+    <!-- Calculful -->
+    <a class="card" href="https://calculful.com" target="_blank" rel="noopener" data-cat="tools" data-search="calculful calculators mega 25000 english">
+      <div class="visual v-calculful">
+        <div class="domain"><span>calculful.com</span><span class="badge">● Live</span></div>
+        <div class="mark">Calcul<span>ful</span></div>
+        <div class="big-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></div>
+      </div>
+      <div class="body">
+        <h2>Calculful — 25,000 Calculators</h2>
+        <p>The mega calculator site: 25,000 free calculators across 116 categories — any calculator, any field. Name it, we have it.</p>
+        <div class="meta"><span class="tag">25,000 calculators</span><span class="tag">116 categories</span><span class="tag">English</span></div>
+        <div class="ga"><div class="ga-head">Visitors · Active users</div><div class="ga-none">Not tracking yet</div><div class="ga-note">Not in Google Analytics yet — no visitor numbers to show.</div></div>
+        <div class="visit"><span>Visit calculful.com</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+      </div>
+    </a>
+
+    <!-- Calculful Français -->
+    <a class="card" href="https://illustrious-capybara-45d18b.netlify.app/" target="_blank" rel="noopener" data-cat="tools" data-search="calculful francais french calculatrices 25000">
+      <div class="visual v-calculful-fr">
+        <div class="domain"><span>français · preview</span><span class="badge dark">Preview</span></div>
+        <div class="mark">Calculful <span>Français</span></div>
+        <div class="big-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></div>
+      </div>
+      <div class="body">
+        <h2>Calculful Français — 25,000 calculatrices</h2>
+        <p>Calculful en français (Canada) : 25 000 calculatrices gratuites dans 116 catégories. Aperçu en ligne — domaine à venir.</p>
+        <div class="meta"><span class="tag">25,000 calculatrices</span><span class="tag">116 catégories</span><span class="tag">Français</span></div>
+        <div class="ga"><div class="ga-head">Visitors · Active users</div><div class="ga-none">Not tracking yet</div><div class="ga-note">Not in Google Analytics yet — no visitor numbers to show.</div></div>
+        <div class="visit"><span>Visit Calculful Français</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+      </div>
+    </a>
+
+    <!-- Calculful Español -->
+    <a class="card" href="https://effulgent-fenglisu-a80cde.netlify.app/" target="_blank" rel="noopener" data-cat="tools" data-search="calculful espanol spanish calculadoras 25000">
+      <div class="visual v-calculful-es">
+        <div class="domain"><span>español · preview</span><span class="badge dark">Preview</span></div>
+        <div class="mark">Calculful <span>Español</span></div>
+        <div class="big-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></div>
+      </div>
+      <div class="body">
+        <h2>Calculful Español — 25,000 calculadoras</h2>
+        <p>Calculful en español: 25.000 calculadoras gratuitas en 116 categorías. Vista previa en línea — dominio próximamente.</p>
+        <div class="meta"><span class="tag">25,000 calculadoras</span><span class="tag">116 categorías</span><span class="tag">Español</span></div>
+        <div class="ga"><div class="ga-head">Visitors · Active users</div><div class="ga-none">Not tracking yet</div><div class="ga-note">Not in Google Analytics yet — no visitor numbers to show.</div></div>
+        <div class="visit"><span>Visit Calculful Español</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+      </div>
+    </a>
+
+    <!-- Calculful Arabic -->
+    <a class="card" href="https://dancing-puppy-0ce2b6.netlify.app/" target="_blank" rel="noopener" data-cat="tools" data-search="calculful arabic حاسبة 25000">
+      <div class="visual v-calculful-ar">
+        <div class="domain"><span>العربية · preview</span><span class="badge dark">Preview</span></div>
+        <div class="mark">Calculful <span>العربية</span></div>
+        <div class="big-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></div>
+      </div>
+      <div class="body">
+        <h2>Calculful العربية — 25,000 حاسبة</h2>
+        <p>Calculful بالعربية: 25,000 حاسبة مجانية في 116 فئة، من اليمين إلى اليسار. معاينة مباشرة — النطاق قادم قريباً.</p>
+        <div class="meta"><span class="tag">25,000 حاسبة</span><span class="tag">116 فئة</span><span class="tag">بالعربية</span></div>
+        <div class="ga"><div class="ga-head">Visitors · Active users</div><div class="ga-none">Not tracking yet</div><div class="ga-note">Not in Google Analytics yet — no visitor numbers to show.</div></div>
+        <div class="visit"><span>Visit Calculful العربية</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+      </div>
+    </a>
+
+    <!-- Calculful Mandarin -->
+    <a class="card" href="https://rad-starship-d2af79.netlify.app/" target="_blank" rel="noopener" data-cat="tools" data-search="calculful mandarin chinese 计算器 25000">
+      <div class="visual v-calculful-zh">
+        <div class="domain"><span>中文 · preview</span><span class="badge dark">Preview</span></div>
+        <div class="mark">Calculful <span>中文</span></div>
+        <div class="big-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="5" y="2.5" width="14" height="19" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h.01M16 19h.01"/></svg></div>
+      </div>
+      <div class="body">
+        <h2>Calculful 中文 — 25,000 计算器</h2>
+        <p>Calculful 简体中文版：116 个类别共 25,000 个免费计算器。在线预览 — 域名即将推出。</p>
+        <div class="meta"><span class="tag">25,000 计算器</span><span class="tag">116 类别</span><span class="tag">简体中文</span></div>
+        <div class="ga"><div class="ga-head">Visitors · Active users</div><div class="ga-none">Not tracking yet</div><div class="ga-note">Not in Google Analytics yet — no visitor numbers to show.</div></div>
+        <div class="visit"><span>Visit Calculful 中文</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+      </div>
+    </a>
+
     <!-- Adawati -->
     <a class="card" href="https://lovely-baklava-611aec.netlify.app/" target="_blank" rel="noopener" data-cat="tools" data-search="adawati developer tools dev programming">
       <div class="visual v-adawati">
@@ -282,10 +385,26 @@ footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:v
       </div>
       <div class="body">
         <h2>Adawati — Developer Tools</h2>
-        <p>1,001 tools for web, software and app developers' daily work, across 26 categories — every tool on its own real, working page.</p>
-        <div class="meta"><span class="tag">1,001 tools</span><span class="tag">For developers</span><span class="tag">English</span></div>
+        <p>5,000 tools for web, software and app developers' daily work, across 26 categories — every tool on its own real, working page.</p>
+        <div class="meta"><span class="tag">5,000 tools</span><span class="tag">For developers</span><span class="tag">English</span></div>
         <div class="ga"><div class="ga-head">Visitors · Active users</div><div class="ga-none">Not tracking yet</div><div class="ga-note">Not in Google Analytics yet — no visitor numbers to show.</div></div>
         <div class="visit"><span>Visit Adawati</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+      </div>
+    </a>
+
+    <!-- MoneyCalc -->
+    <a class="card" href="https://shiny-chaja-0a65fb.netlify.app/" target="_blank" rel="noopener" data-cat="tools" data-search="moneycalc finance money calculators 5000">
+      <div class="visual v-moneycalc">
+        <div class="domain"><span>moneycalc · preview</span><span class="badge dark">Preview</span></div>
+        <div class="mark">Money<span>Calc</span></div>
+        <div class="big-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2v20M17 6.5c-.8-1.2-2.6-2-5-2-3 0-5 1.6-5 3.8 0 5.4 10 2.6 10 7.4 0 2.2-2.2 3.8-5 3.8-2.6 0-4.5-1-5.3-2.4"/></svg></div>
+      </div>
+      <div class="body">
+        <h2>MoneyCalc — 5,000 Finance Tools</h2>
+        <p>5,000 free finance tools across 22 categories — mortgages, loans, taxes, investing, retirement and more. Preview only — no domain yet.</p>
+        <div class="meta"><span class="tag">5,000 tools</span><span class="tag">Finance</span><span class="tag">22 categories</span></div>
+        <div class="ga"><div class="ga-head">Visitors · Active users</div><div class="ga-none">Not tracking yet</div><div class="ga-note">Not in Google Analytics yet — no visitor numbers to show.</div></div>
+        <div class="visit"><span>Visit MoneyCalc</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
       </div>
     </a>
 
@@ -355,50 +474,50 @@ footer{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);color:v
     </a>
 
     <!-- Student Tools (preview) -->
-    <a class="card" href="https://transcendent-creponne-790732.netlify.app/" target="_blank" rel="noopener" data-cat="tools" data-search="student tools study school homework exam">
+    <a class="card" href="https://toolademic.com" target="_blank" rel="noopener" data-cat="tools" data-search="toolademic student tools study school homework exam">
       <div class="visual v-student">
-        <div class="domain"><span>student tools · netlify</span><span class="badge dark">Preview</span></div>
-        <div class="mark">Student <span>Tools</span></div>
+        <div class="domain"><span>toolademic.com</span><span class="badge">● Live</span></div>
+        <div class="mark">Tool<span>ademic</span></div>
         <div class="big-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 19V6a2 2 0 0 1 2-2h13v13H6a2 2 0 0 0-2 2zm0 0a2 2 0 0 0 2 2h13"/><path d="M9 8h6M9 12h4"/></svg></div>
       </div>
       <div class="body">
-        <h2>Student Tools — 5,000 Tools</h2>
-        <p>5,000 free tools for students — study planners, homework helpers, exam prep and more. Preview only — no name or domain yet.</p>
-        <div class="meta"><span class="tag">5,000 tools</span><span class="tag">For students</span><span class="tag">Preview</span></div>
+        <h2>Toolademic — Student Tools</h2>
+        <p>5,000 free tools for students — study planners, homework helpers, exam prep and more. Now live on its own domain, toolademic.com.</p>
+        <div class="meta"><span class="tag">5,000 tools</span><span class="tag">For students</span><span class="tag">toolademic.com</span></div>
         <div class="ga"><div class="ga-head">Visitors · Active users</div><div class="ga-none">Not tracking yet</div><div class="ga-note">Not in Google Analytics yet — no visitor numbers to show.</div></div>
-        <div class="visit"><span>Visit Student Tools</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+        <div class="visit"><span>Visit toolademic.com</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
       </div>
     </a>
 
     <!-- Solopreneur Operators (preview) -->
-    <a class="card" href="https://jazzy-puffpuff-ed32aa.netlify.app/" target="_blank" rel="noopener" data-cat="tools" data-search="solopreneur operators library tools freelance business one person">
-      <div class="visual v-solopreneur">
-        <div class="domain"><span>solopreneur · netlify</span><span class="badge dark">Preview</span></div>
-        <div class="mark">Solopreneur <span>Operators</span></div>
+    <a class="card" href="https://acefinch.com" target="_blank" rel="noopener" data-cat="tools" data-search="acefinch solopreneur operators library tools freelance business one person">
+      <div class="visual v-acefinch">
+        <div class="domain"><span>acefinch.com</span><span class="badge">● Live</span></div>
+        <div class="mark">Ace<span>Finch</span></div>
         <div class="big-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 8h16v11a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V8z"/><path d="M9 8V6a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M4 13h16"/></svg></div>
       </div>
       <div class="body">
-        <h2>Solopreneur Operators — 225 Tools</h2>
+        <h2>AceFinch — 225 Tools</h2>
         <p>225 free tools for one-person businesses — calculators, templates, generators and planners across 10 categories. Silver free, Gold US$9.99, Platinum US$19.99, Workspace US$29.99 a month, with a 14-day free trial on the paid tiers.</p>
-        <div class="meta"><span class="tag">225 tools</span><span class="tag">For solopreneurs</span><span class="tag">Preview</span></div>
+        <div class="meta"><span class="tag">225 tools</span><span class="tag">For solopreneurs</span><span class="tag">14-day trial</span></div>
         <div class="ga"><div class="ga-head">Visitors · Active users</div><div class="ga-none">Not tracking yet</div><div class="ga-note">Not in Google Analytics yet — no visitor numbers to show.</div></div>
-        <div class="visit"><span>Visit Solopreneur Operators</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+        <div class="visit"><span>Visit acefinch.com</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
       </div>
     </a>
 
     <!-- Operator Workspace (preview) -->
-    <a class="card" href="https://celebrated-bombolone-2dea6f.netlify.app/" target="_blank" rel="noopener" data-cat="tools" data-search="operator workspace solopreneur members platform clients invoices projects">
-      <div class="visual v-workspace">
-        <div class="domain"><span>operator workspace · netlify</span><span class="badge dark">Preview</span></div>
-        <div class="mark">Operator <span>Workspace</span></div>
+    <a class="card" href="https://app.acefinch.com" target="_blank" rel="noopener" data-cat="tools" data-search="acefinch workspace operator workspace solopreneur members platform clients invoices projects">
+      <div class="visual v-aceworkspace">
+        <div class="domain"><span>app.acefinch.com</span><span class="badge">● Live</span></div>
+        <div class="mark">AceFinch <span>Workspace</span></div>
         <div class="big-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="4" width="7" height="7" rx="1.5"/><rect x="13" y="4" width="7" height="7" rx="1.5"/><rect x="4" y="13" width="7" height="7" rx="1.5"/><rect x="13" y="13" width="7" height="7" rx="1.5"/></svg></div>
       </div>
       <div class="body">
-        <h2>Operator Workspace — Members' Platform</h2>
-        <p>The private members' workspace for Solopreneur Operators — clients, projects, invoices, time tracking and more, with your work saved. Preview with demo sign-in — no real account or payments yet.</p>
-        <div class="meta"><span class="tag">Members' workspace</span><span class="tag">Clients &amp; invoices</span><span class="tag">Preview</span></div>
+        <h2>AceFinch Workspace — Members' Platform</h2>
+        <p>The private members' workspace for AceFinch — clients, projects, invoices, time tracking and more, with your work saved. Members sign in at app.acefinch.com.</p>
+        <div class="meta"><span class="tag">Members' workspace</span><span class="tag">Clients &amp; invoices</span><span class="tag">app.acefinch.com</span></div>
         <div class="ga"><div class="ga-head">Visitors · Active users</div><div class="ga-none">Not tracking yet</div><div class="ga-note">Not in Google Analytics yet — no visitor numbers to show.</div></div>
-        <div class="visit"><span>Visit Operator Workspace</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
+        <div class="visit"><span>Visit app.acefinch.com</span><span class="arrow"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M7 17L17 7M9 7h8v8"/></svg></span></div>
       </div>
     </a>
 
